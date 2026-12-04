@@ -8,6 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -39,6 +40,10 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
           cp -f debug.keystore app/debug.keystore 2>/dev/null || true
+
+      - name: Print SHA-1 fingerprint
+        run: |
+          keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey | grep -i "SHA1:"
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
