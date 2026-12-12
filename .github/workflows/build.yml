@@ -26,8 +26,6 @@ jobs:
                 cp -rn "$SUBDIR"/* .
               fi
             fi
-          else
-            echo "No zip file found in repo root; assuming project files are already extracted."
           fi
 
       - name: Set up JDK 17
@@ -49,10 +47,6 @@ jobs:
           cp -f debug.keystore app/debug.keystore 2>/dev/null || true
           cp -f debug.keystore android/app/debug.keystore 2>/dev/null || true
 
-      - name: Print SHA-1 fingerprint
-        run: |
-          keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey | grep -i "SHA1:"
-
       - name: Grant execute permission for gradlew
         run: |
           if [ -f "./gradlew" ]; then
@@ -63,6 +57,8 @@ jobs:
 
       - name: Build Debug APK
         run: |
+          echo "# env" > .env.example
+          echo "# env" > android/.env.example
           if [ -f "./gradlew" ]; then
             ./gradlew assembleDebug
           elif [ -f "./android/gradlew" ]; then
